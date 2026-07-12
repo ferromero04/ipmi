@@ -46,18 +46,13 @@ void circulos(int tamañoDinamico) {
   }
   popMatrix();
   
-  reiniciarAnimacion();
+  reiniciarVariables();
   
 }
 
 boolean zonaActiva(float posX) {
-  if(posX > width/2){
-    return true;
+  return posX > width/2;
   }
-  else{
-    return false;
-  }
-}
 
 void fondoCambio(float maxR, float maxG, float maxB){
          float r = random(0, maxR);
@@ -71,7 +66,7 @@ void fondoCambio(float maxR, float maxG, float maxB){
 }
 
 
-void reiniciarAnimacion() {
+void reiniciarVariables() {
   if (keyPressed){
     if(key == 'r' || key == 'R') {
   tam =33;

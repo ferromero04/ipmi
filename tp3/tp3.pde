@@ -1,7 +1,7 @@
 //alumno: Fernán Romero
 //legajo: 88228/6
 //comisión 5
-//https://youtu.be/M6zDZxNXvPo
+//https://youtu.be/OJpgu4SIIX0
 
 PImage ilusion;
 int tam = 33;
@@ -23,17 +23,16 @@ void draw(){
        }
      }
          
-  
+     if(zonaActiva(mouseX)){
+       if(mouseX > pmouseX){
+         tam = tam + 2;
+         }
+       if(mouseX < pmouseX){
+         tam = tam - 1;
+       }
+     }
+     
      circulos(tam);  
-  
+   image(ilusion,0,0,400,400);
 
-}
-// Esta función captura el movimiento de la rueda del mouse
-void mouseWheel(MouseEvent event) {
-  // Obtenemos la dirección del giro
-  float giro = event.getCount(); 
-  
-  // Modificamos el tamaño dependiendo del giro
-  tam += giro * 5; 
-  tam = constrain(tam, 10, 400);
 }
